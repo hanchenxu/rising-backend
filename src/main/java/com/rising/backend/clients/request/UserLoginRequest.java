@@ -1,4 +1,4 @@
-package com.rising.backend.client.request;
+package com.rising.backend.clients.request;
 
 import lombok.Data;
 

@@ -1,6 +1,6 @@
-package com.rising.backend.client.response;
+package com.rising.backend.clients.response;
 
-import com.rising.backend.client.enums.ResultCode;
+import com.rising.backend.clients.enums.ResultCode;
 import lombok.Data;
 
 import java.util.HashMap;

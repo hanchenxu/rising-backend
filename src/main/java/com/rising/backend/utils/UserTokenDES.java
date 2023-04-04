@@ -1,6 +1,6 @@
 package com.rising.backend.utils;
 
-import com.rising.backend.client.enums.RisingSecretKey;
+import com.rising.backend.clients.enums.RisingSecretKey;
 
 import java.security.Key;
 import javax.crypto.Cipher;

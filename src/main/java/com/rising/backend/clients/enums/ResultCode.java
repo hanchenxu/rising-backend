@@ -1,4 +1,4 @@
-package com.rising.backend.client.enums;
+package com.rising.backend.clients.enums;
 
 public interface ResultCode {
 

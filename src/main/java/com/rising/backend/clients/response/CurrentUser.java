@@ -4,11 +4,8 @@ import lombok.Data;
 
 @Data
 public class CurrentUser {
+    private Long id;
     private String username;
-    private String nickName;
-    private String workNum;
-    private String groupStr;
-    private String roleStr;
-    private String entryDate;
+    private String nickname;
     private String avatar;
 }

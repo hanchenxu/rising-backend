@@ -1,5 +1,6 @@
 package com.rising.backend.services.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.rising.backend.clients.dto.UserDTO;
 import com.rising.backend.clients.enums.RisingSecretKey;
@@ -9,9 +10,11 @@ import com.rising.backend.clients.response.R;
 import com.rising.backend.mappers.UserMapper;
 import com.rising.backend.services.UserService;
 import com.rising.backend.utils.UserTokenDES;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -37,20 +40,25 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
         } catch (Exception e) {
             return R.error().message("token非法格式错误！");
         }
-        return R.ok().data("username", tokenArr[1]);
+        return R.ok();
     }
 
     @Override
     public R userLogin(UserLoginRequest userLoginRequest) throws Exception {
         String username = userLoginRequest.getUsername();
         String password = userLoginRequest.getPassword();
-        if(!username.equals(password)){
+        QueryWrapper<UserDTO> wrapper = new QueryWrapper<>();
+        wrapper.eq("username",username);
+        wrapper.eq("password",password);
+        wrapper.eq("user_state",1);
+        List<UserDTO> users = userMapper.selectList(wrapper);
+        if(users.size() == 0){
             return R.error().message("账号密码错误！");
         }
         UserTokenDES userTokenDES = new UserTokenDES();
 
         long expirationTime = System.currentTimeMillis() + 60 * 60 * 1000;
-        String userToken = userTokenDES.encrypt(RisingSecretKey.SECRET_KEY  +  "-" + username + "-" + expirationTime);
+        String userToken = userTokenDES.encrypt(RisingSecretKey.SECRET_KEY  +  "-" + users.get(0).getId() + "-" + expirationTime);
         return R.ok().data("token",userToken);
     }
 
@@ -58,16 +66,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     public R queryCurrentUser(Map<String, String> userToken) throws Exception {
         UserTokenDES userTokenDES = new UserTokenDES();
         String[] tokenArr = userTokenDES.decrypt(userToken.get("token")).split("-");
-        CurrentUser user = new CurrentUser();
-        user.setUsername(tokenArr[1]);
-        user.setNickName("羡阳");
-        user.setWorkNum("A0134");
-        user.setGroupStr("质量保障部");
-        user.setRoleStr("测试经理");
-        user.setEntryDate("2019-10-01");
-        user.setAvatar("https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png");
+        Integer userId = Integer.valueOf(tokenArr[1]);
+        UserDTO userDTO = userMapper.selectById(userId);
+        CurrentUser currentUser = new CurrentUser();
+        BeanUtils.copyProperties(userDTO,currentUser);
+        return R.ok().data("currentUser",currentUser);
+    }
 
-        UserDTO userDTO = userMapper.selectById(6);
-        return R.ok().data("currentUser",user).data("userDTO",userDTO);
+    @Override
+    public R registerUser() {
+        UserDTO userDTO = new UserDTO();
+        userDTO.setUsername("admin");
+        userDTO.setPassword("1234");
+        userDTO.setNickname("hancx");
+        userMapper.insert(userDTO);
+        return R.ok();
     }
 }

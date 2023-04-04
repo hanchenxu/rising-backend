@@ -30,4 +30,9 @@ public class UserController {
     public R queryCurrentUser(@RequestBody Map<String,String> userToken) throws Exception {
         return userService.queryCurrentUser(userToken);
     }
+
+    @GetMapping("/registerUser")
+    public R registerUser()  {
+        return userService.registerUser();
+    }
 }

@@ -56,6 +56,7 @@ MyBatis-Plus (opens new window)（简称 MP）是一个 MyBatis (opens new windo
 mybatis-plus:
   mapper-locations: classpath:mappers/xml/*.xml
 ```
+- 备注：主程序启动类需要增加@MapperScan()注解：@MapperScan("com.rising.backend.mappers")
 3. 创建 DTO
 - 在com/rising/backend/clients下，创建dto文件夹，新增UserDTO.java
 ```java

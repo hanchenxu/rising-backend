@@ -1,6 +1,7 @@
 package com.rising.backend.services.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.rising.backend.clients.dto.UserDTO;
 import com.rising.backend.clients.enums.RisingSecretKey;
@@ -10,6 +11,7 @@ import com.rising.backend.clients.response.R;
 import com.rising.backend.mappers.UserMapper;
 import com.rising.backend.services.UserService;
 import com.rising.backend.utils.UserTokenDES;
+import org.apache.catalina.User;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -82,4 +84,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
         userMapper.insert(userDTO);
         return R.ok();
     }
+
+    @Override
+    public R queryUserList(int currentPage, int pageSize) {
+        Page<UserDTO> page = new Page<>(currentPage,pageSize);
+        QueryWrapper<UserDTO> wrapper = new QueryWrapper<>();
+        wrapper.eq("user_state",1);
+        Page<UserDTO> users = userMapper.selectPage(page,wrapper);
+        return R.ok().data("users",users.getRecords()).data("total",users.getTotal());
+    }
+
+
 }

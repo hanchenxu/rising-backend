@@ -6,5 +6,10 @@ spring:
     url: jdbc:mysql://114.55.248.198:3306/rising?useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true&serverTimezone=GMT%2b8
     username: root
     password: Abcd1234.
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
 mybatis-plus:
   mapper-locations: classpath:mappers/xml/*.xml
+swagger:
+  enabled: true

@@ -11,6 +11,6 @@ public interface UserService extends IService<UserDTO> {
     R checkToken(Map<String,String> userToken) throws Exception;
     R userLogin(UserLoginRequest userLoginRequest) throws Exception;
     R queryCurrentUser(Map<String,String> userToken) throws Exception;
-
     R registerUser();
+    R queryUserList(int currentPage,int pageSize);
 }

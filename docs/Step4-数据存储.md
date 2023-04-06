@@ -121,3 +121,76 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     }
 }
 ```
+8. 使用 MetaObjectHandler 实现自动填充功能
+在新增、修改数据时，需要记录创建时间、修改时间，而这些数据每次在业务中处理时的逻辑都是相同的，不建议在业务中写重复代码，此时就可以使用mybatis plus的自动填充功能
+```java
+package com.rising.backend.config;
+
+import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
+import org.apache.ibatis.reflection.MetaObject;
+import org.springframework.stereotype.Component;
+
+import java.util.Date;
+
+@Component
+public class MyMetaObjectHandler implements MetaObjectHandler {
+    @Override
+    public void insertFill(MetaObject metaObject) {
+        this.setFieldValByName("gmtCreate", new Date(), metaObject);
+        this.setFieldValByName("gmtModified", new Date(), metaObject);
+        this.setFieldValByName("userState", 1, metaObject);
+    }
+
+    @Override
+    public void updateFill(MetaObject metaObject) {
+        this.setFieldValByName("gmtModified", new Date(), metaObject);
+    }
+}
+```
+```java
+public class UserDTO {
+    // ...
+    @TableField(value = "user_state",fill = FieldFill.INSERT)
+    private Integer userState;
+
+    @TableField(value = "gmt_create",fill = FieldFill.INSERT)
+    private Date gmtCreate;
+
+    @TableField(value = "gmt_modified",fill = FieldFill.INSERT_UPDATE)
+    private Date gmtModified;
+}
+```
+9. 使用分页插件
+在日常查询中，分页查询是非常常见的查询方式，能够有效的避免一次性查询大量数据导致潜在的性能问题，分页插件的使用如下：
+```java
+package com.rising.backend.config;
+
+import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class MybatisPlusConfig {
+
+    @Bean
+    public MybatisPlusInterceptor mybatisPlusInterceptor(){
+        MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        return interceptor;
+    }
+}
+```
+```java
+public class UserServiceImpl{
+    // ... 
+    public R queryUserList(int currentPage, int pageSize) {
+        Page<UserDTO> page = new Page<>(currentPage,pageSize);
+        QueryWrapper<UserDTO> wrapper = new QueryWrapper<>();
+        wrapper.eq("user_state",1);
+        Page<UserDTO> users = userMapper.selectPage(page,wrapper);
+        return R.ok().data("users",users.getRecords()).data("total",users.getTotal());
+    }
+}
+```

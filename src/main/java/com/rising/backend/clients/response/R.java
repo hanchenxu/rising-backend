@@ -1,6 +1,7 @@
 package com.rising.backend.clients.response;
 
 import com.rising.backend.clients.enums.ResultCode;
+import com.rising.backend.config.handler.DefinitionException;
 import lombok.Data;
 
 import java.util.HashMap;
@@ -64,5 +65,24 @@ public class R {
     public R data(Map<String, Object> map) {
         this.setData(map);
         return this;
+    }
+
+    // 自定义异常返回结果
+    public static R defineError(DefinitionException de){
+        R r = new R();
+        r.setCode(de.getErrorCode());
+        r.setSuccess(false);
+        r.setMessage(de.getErrorMsg());
+        r.setData(null);
+        return r;
+    }
+    // 其他异常处理方法返回的结果
+    public static R otherError(Exception e){
+        R r = new R();
+        r.setSuccess(false);
+        r.setCode(ResultCode.ERROR);
+        r.message("服务产生异常："+e.getMessage());
+        r.setData(null);
+        return r;
     }
 }

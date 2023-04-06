@@ -39,7 +39,7 @@ public class UserController {
         return userService.registerUser();
     }
     @ApiOperation("分页查询用户列表")
-    @GetMapping("/queryUserList")
+    @PostMapping("/queryUserList")
     public R queryUserList(){
         return userService.queryUserList(1,1);
     }

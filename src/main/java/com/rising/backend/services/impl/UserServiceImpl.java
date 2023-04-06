@@ -4,23 +4,19 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.rising.backend.clients.dto.UserDTO;
-import com.rising.backend.clients.enums.RisingSecretKey;
 import com.rising.backend.clients.request.UserLoginRequest;
 import com.rising.backend.clients.response.CurrentUser;
 import com.rising.backend.clients.response.R;
 import com.rising.backend.mappers.UserMapper;
 import com.rising.backend.services.UserService;
+import com.rising.backend.utils.UserTokenOperate;
 import com.rising.backend.utils.UserTokenDES;
-import org.apache.catalina.User;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-
-import static java.lang.Long.parseLong;
 
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements UserService {
@@ -29,20 +25,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     private UserMapper userMapper;
     @Override
     public R checkToken(Map<String, String> userToken) throws Exception {
-        UserTokenDES userTokenDES = new UserTokenDES();
-        String[] tokenArr;
-        try {
-            String tokenInfo = userTokenDES.decrypt(userToken.get("token"));
-            tokenArr = tokenInfo.split("-");
-            if (tokenArr.length != 3 || !Objects.equals(tokenArr[0], RisingSecretKey.SECRET_KEY)) {
-                return R.error().message("token非法格式错误！");
-            } else if (System.currentTimeMillis() > parseLong(tokenArr[2])) {
-                return R.error().message("登录过期，请重新登录！");
-            }
-        } catch (Exception e) {
-            return R.error().message("token非法格式错误！");
-        }
-        return R.ok();
+        return new UserTokenOperate().checkToken(userToken.get("token"));
     }
 
     @Override
@@ -55,13 +38,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
         wrapper.eq("user_state",1);
         List<UserDTO> users = userMapper.selectList(wrapper);
         if(users.size() == 0){
-            return R.error().message("账号密码错误！");
+            return R.error().message("账号或密码错误！");
         }
-        UserTokenDES userTokenDES = new UserTokenDES();
-
-        long expirationTime = System.currentTimeMillis() + 60 * 60 * 1000;
-        String userToken = userTokenDES.encrypt(RisingSecretKey.SECRET_KEY  +  "-" + users.get(0).getId() + "-" + expirationTime);
-        return R.ok().data("token",userToken);
+        return R.ok().data("token",new UserTokenOperate().createToken(users.get(0).getId().toString()));
     }
 
     @Override
@@ -93,6 +72,4 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
         Page<UserDTO> users = userMapper.selectPage(page,wrapper);
         return R.ok().data("users",users.getRecords()).data("total",users.getTotal());
     }
-
-
 }

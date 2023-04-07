@@ -35,6 +35,26 @@ public class UserDTO {
     @TableField("avatar")
     private String avatar;
 
+    @ApiModelProperty("用户性别，0：女 1：男 2：其他")
+    @TableField(value = "gender")
+    private Integer gender;
+
+    @ApiModelProperty("用户电话")
+    @TableField("phone")
+    private String phone;
+
+    @ApiModelProperty("用户邮箱")
+    @TableField("email")
+    private String email;
+
+    @ApiModelProperty("用户地址")
+    @TableField("residence")
+    private String residence;
+
+    @ApiModelProperty("用户简介")
+    @TableField("intro")
+    private String intro;
+
     @ApiModelProperty("用户状态")
     @TableField(value = "user_state",fill = FieldFill.INSERT)
     private Integer userState;

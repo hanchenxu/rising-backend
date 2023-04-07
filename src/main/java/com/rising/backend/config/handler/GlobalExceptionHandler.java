@@ -25,6 +25,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(value = Exception.class)
     @ResponseBody
     public R exceptionHandler( Exception e) {
+        System.out.println(e);
         return R.otherError(e);
     }
 }

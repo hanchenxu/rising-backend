@@ -1,5 +1,5 @@
 package com.rising.backend.clients.enums;
 
-public interface RisingSecretKey {
-    public static String SECRET_KEY = "20000"; //请求密钥
+public class RisingSecretKey {
+    public static String SECRET_KEY  = System.getProperty("jasypt.encryptor.password"); //请求密钥，从配置文件中读取
 }

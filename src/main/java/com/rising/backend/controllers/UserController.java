@@ -1,5 +1,6 @@
 package com.rising.backend.controllers;
 
+import com.rising.backend.clients.dto.UserDTO;
 import com.rising.backend.clients.request.UserLoginRequest;
 import com.rising.backend.clients.response.R;
 import com.rising.backend.services.UserService;
@@ -34,9 +35,9 @@ public class UserController {
         return userService.queryCurrentUser(userToken);
     }
     @ApiOperation("注册用户")
-    @GetMapping("/registerUser")
-    public R registerUser()  {
-        return userService.registerUser();
+    @PostMapping("/registerUser")
+    public R registerUser(@RequestBody UserDTO userDTO) throws Exception {
+        return userService.registerUser(userDTO);
     }
     @ApiOperation("分页查询用户列表")
     @PostMapping("/queryUserList")

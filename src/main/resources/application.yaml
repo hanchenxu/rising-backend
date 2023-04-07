@@ -4,8 +4,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://114.55.248.198:3306/rising?useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true&serverTimezone=GMT%2b8
-    username: root
-    password: Abcd1234.
+    username: ENC(wXumH2FDHwFKrO/UZWAJ4Q==)
+    password: ENC(UfMgsyBhR8AlX4T+/Y/PHcRA+xRIwU5r)
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
@@ -17,3 +17,7 @@ mybatis-plus:
   mapper-locations: classpath:mappers/xml/*.xml
 swagger:
   enabled: true
+jasypt:
+  encryptor:
+    algorithm: PBEWithMD5AndDES
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator

@@ -55,11 +55,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     }
 
     @Override
-    public R registerUser() {
-        UserDTO userDTO = new UserDTO();
-        userDTO.setUsername("admin");
-        userDTO.setPassword("1234");
-        userDTO.setNickname("hancx");
+    public R registerUser(UserDTO userDTO) {
         userMapper.insert(userDTO);
         return R.ok();
     }

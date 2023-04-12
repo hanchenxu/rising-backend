@@ -13,6 +13,12 @@ public class MyWebMvcConfig implements WebMvcConfigurer {
                 // 对所有请求进行拦截
                 .addPathPatterns("/**")
                 // 排除 登录、注册、重置密码等 请求
-                .excludePathPatterns("/backend/user/**");
+                .excludePathPatterns(
+                        "/backend/user/**",
+                        "/swagger-resources/**",
+                        "/v3/api-docs",
+                        "/swagger-ui/**",
+                        "/backend/route/**"
+                );
     }
 }

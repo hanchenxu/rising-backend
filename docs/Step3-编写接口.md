@@ -11,7 +11,7 @@ package com.rising.backend.controllers;
 
 import com.rising.backend.clients.request.UserLoginRequest;
 import com.rising.backend.clients.response.R;
-import com.rising.backend.services.UserService;
+import com.rising.backend.services.RisingUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +23,7 @@ import java.util.Map;
 public class UserController {
 
     @Autowired
-    UserService userService;
+    RisingUserService risingUserService;
 
     @PostMapping("/checkToken")
     public R checkToken(@RequestBody Map<String, String> userToken) throws Exception {
@@ -73,7 +73,7 @@ import com.rising.backend.clients.enums.RisingSecretKey;
 import com.rising.backend.clients.request.UserLoginRequest;
 import com.rising.backend.clients.response.CurrentUser;
 import com.rising.backend.clients.response.R;
-import com.rising.backend.services.UserService;
+import com.rising.backend.services.RisingUserService;
 import com.rising.backend.utils.UserTokenDES;
 import org.springframework.stereotype.Service;
 
@@ -83,7 +83,7 @@ import java.util.Objects;
 import static java.lang.Long.parseLong;
 
 @Service
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements RisingUserService {
 
     @Override
     public R checkToken(Map<String, String> userToken) throws Exception {

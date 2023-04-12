@@ -13,6 +13,8 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
         this.setFieldValByName("gmtCreate", new Date(), metaObject);
         this.setFieldValByName("gmtModified", new Date(), metaObject);
         this.setFieldValByName("userState", 1, metaObject);
+        this.setFieldValByName("routeState", 1, metaObject);
+        this.setFieldValByName("roleState", 1, metaObject);
     }
 
     @Override

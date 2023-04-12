@@ -11,8 +11,8 @@ import java.util.Date;
 @ApiModel(description = "用户类")
 @Data
 @EqualsAndHashCode(callSuper = false)
-@TableName("rising_user")
-public class UserDTO {
+@TableName("rising_users")
+public class RisingUserDTO {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "用户ID",example = "1")
@@ -54,6 +54,10 @@ public class UserDTO {
     @ApiModelProperty("用户简介")
     @TableField("intro")
     private String intro;
+
+    @ApiModelProperty("用户角色ID")
+    @TableField(value = "role_id")
+    private Integer roleId;
 
     @ApiModelProperty("用户状态")
     @TableField(value = "user_state",fill = FieldFill.INSERT)

@@ -76,23 +76,26 @@ public class UserDTO {
 4. 创建 mapper
 - 在com/rising/backend文件夹下，创建mappers文件夹
 - 在com/rising/backend/mappers文件夹下新建UserMapper.java
+
 ```java
 package com.rising.backend.mappers;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.rising.backend.clients.dto.RisingUserDTO;
 import com.rising.backend.clients.dto.UserDTO;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface UserMapper extends BaseMapper<UserDTO> {
+public interface UserMapper extends BaseMapper<RisingUserDTO> {
 }
 ```
 - 在com/rising/backend/mappers文件夹下新建xml文件夹
 - 在com/rising/backend/mappers/xml文件夹下新建UserMapper.xml
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.rising.backend.mappers.UserMapper">
+<mapper namespace="com.rising.backend.mappers.RisingUserMapper">
 
 </mapper>
 ```
@@ -116,8 +119,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     @Override
     public R queryCurrentUser(Map<String, String> userToken)  {
         
-        UserDTO userDTO = userMapper.selectById(6);
-        return R.ok().data("userDTO",userDTO);
+        UserDTO risingUserDTO = userMapper.selectById(6);
+        return R.ok().data("risingUserDTO",risingUserDTO);
     }
 }
 ```

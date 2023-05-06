@@ -8,4 +8,6 @@ public class CurrentUser {
     private String username;
     private String nickname;
     private String avatar;
+    private Integer roleId;
+    private String roleName;
 }

@@ -12,7 +12,7 @@ import java.util.Date;
 @ApiModel(description = "角色类")
 @EqualsAndHashCode(callSuper = false)
 @TableName("rising_roles")
-public class RisingRoleDTO {
+public class RisingRoleDAO {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "角色ID",example = "1")

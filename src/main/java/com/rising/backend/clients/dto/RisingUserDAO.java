@@ -12,7 +12,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("rising_users")
-public class RisingUserDTO {
+public class RisingUserDAO {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "用户ID",example = "1")
@@ -70,4 +70,7 @@ public class RisingUserDTO {
     @ApiModelProperty("更新时间")
     @TableField(value = "gmt_modified",fill = FieldFill.INSERT_UPDATE)
     private Date gmtModified;
+
+    @TableField(exist = false)
+    private String roleName;
 }

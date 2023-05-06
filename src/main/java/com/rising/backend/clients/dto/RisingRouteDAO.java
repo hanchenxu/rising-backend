@@ -12,7 +12,7 @@ import java.util.Date;
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName("rising_routes")
-public class RisingRouteDTO {
+public class RisingRouteDAO {
 
     private static final long serialVersionUID = 1L;
 

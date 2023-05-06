@@ -16,12 +16,12 @@ public class UserTokenOperate {
             String tokenInfo = userTokenDES.decrypt(token);
             tokenArr = tokenInfo.split("-");
             if (tokenArr.length != 3 || !Objects.equals(tokenArr[0], RisingSecretKey.SECRET_KEY)) {
-                return R.error().message("Token格式错误，请重新登录！");
+                return R.error().message("登录信息校验失败，请重新登录！");
             } else if (System.currentTimeMillis() > parseLong(tokenArr[2])) {
-                return R.error().message("Token已过期，请重新登录！");
+                return R.error().message("登录信息已过期，请重新登录！");
             }
         } catch (Exception e) {
-            return R.error().message("Token格式错误，请重新登录！");
+            return R.error().message("登录信息校验失败，请重新登录！");
         }
         return R.ok();
     }

@@ -81,12 +81,13 @@ public class UserDTO {
 package com.rising.backend.mappers;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.rising.backend.clients.dto.RisingUserDAO;
 import com.rising.backend.clients.dto.RisingUserDTO;
 import com.rising.backend.clients.dto.UserDTO;
 import org.apache.ibatis.annotations.Mapper;
 
 @Mapper
-public interface UserMapper extends BaseMapper<RisingUserDTO> {
+public interface UserMapper extends BaseMapper<RisingUserDAO> {
 }
 ```
 - 在com/rising/backend/mappers文件夹下新建xml文件夹
@@ -119,8 +120,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper,UserDTO> implements 
     @Override
     public R queryCurrentUser(Map<String, String> userToken)  {
         
-        UserDTO risingUserDTO = userMapper.selectById(6);
-        return R.ok().data("risingUserDTO",risingUserDTO);
+        UserDTO risingUserDAO = userMapper.selectById(6);
+        return R.ok().data("risingUserDAO",risingUserDAO);
     }
 }
 ```

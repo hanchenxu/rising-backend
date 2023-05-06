@@ -1,16 +1,14 @@
 package com.rising.backend.controllers;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.rising.backend.clients.dto.RisingRoleDTO;
+import com.rising.backend.clients.dto.RisingRoleDAO;
 import com.rising.backend.clients.response.R;
-import com.rising.backend.mappers.RisingRoleMapper;
 import com.rising.backend.services.RisingRoleService;
 import io.swagger.annotations.Api;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @Api(tags = "角色路由")
 @RestController
@@ -23,9 +21,9 @@ public class RisingRoleController {
 
     @GetMapping("/queryRoles")
     public R queryRoles(){
-        QueryWrapper<RisingRoleDTO> wrapper = new QueryWrapper<>();
+        QueryWrapper<RisingRoleDAO> wrapper = new QueryWrapper<>();
         wrapper.eq("role_state",1);
-        List<RisingRoleDTO> roleDTOS = risingRoleService.list(wrapper);
+        List<RisingRoleDAO> roleDTOS = risingRoleService.list(wrapper);
         return R.ok().data("roles",roleDTOS);
     }
 

@@ -87,7 +87,7 @@
 
 	</dependencies>
 	<build>
-		<!-- 打包编译 -->
+		<!-- 打包编译，需要声明主类 -->
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

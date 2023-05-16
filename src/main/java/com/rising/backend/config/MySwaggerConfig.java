@@ -1,6 +1,5 @@
 package com.rising.backend.config;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import springfox.documentation.builders.ApiInfoBuilder;
@@ -14,15 +13,12 @@ import springfox.documentation.spring.web.plugins.Docket;
 @Configuration
 public class MySwaggerConfig {
 
-    @Value("${swagger.enabled}")
-    Boolean swaggerEnabled;
-
     @Bean
     public Docket createRestApi() {
         return new Docket(DocumentationType.OAS_30)
                 .apiInfo(apiInfo())
                 // 是否开启
-                .enable(swaggerEnabled)//true
+                .enable(true)//true
                 .select()
                 .apis(RequestHandlerSelectors.basePackage("com.rising.backend"))
                 .paths(PathSelectors.any())

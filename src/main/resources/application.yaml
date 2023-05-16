@@ -2,7 +2,7 @@ server:
   port: 8080
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: com.mysql.jdbc.Driver
     url: jdbc:mysql://114.55.248.198:3306/rising?useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true&serverTimezone=GMT%2b8
     username: ENC(wXumH2FDHwFKrO/UZWAJ4Q==)
     password: ENC(UfMgsyBhR8AlX4T+/Y/PHcRA+xRIwU5r)

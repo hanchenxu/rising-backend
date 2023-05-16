@@ -21,7 +21,7 @@
 
 	<!-- 属性说明 -->
 	<properties>
-		<java.version>11</java.version>
+		<java.version>1.8</java.version>
 	</properties>
 
 	<!-- 依赖管理  -->
@@ -87,6 +87,15 @@
 
 	</dependencies>
 	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<mainClass>com.rising.backend.RisingBackendApplication</mainClass>
+				</configuration>
+			</plugin>
+		</plugins>
 		<resources>
 			<resource>
 				<directory>${basedir}/src/main/java</directory>
